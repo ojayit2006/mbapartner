@@ -1,0 +1,139 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700;900&display=block');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Space Grotesk', sans-serif;
+  background-color: #FFFDF5;
+  color: #000000;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── Texture utilities ─────────────────────────────────────────── */
+
+.bg-halftone {
+  background-image: radial-gradient(#000 1.5px, transparent 1.5px);
+  background-size: 20px 20px;
+}
+
+.bg-halftone-white {
+  background-image: radial-gradient(rgba(255,255,255,0.15) 1.5px, transparent 1.5px);
+  background-size: 20px 20px;
+}
+
+.bg-grid {
+  background-size: 40px 40px;
+  background-image:
+    linear-gradient(to right, rgba(0,0,0,0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0,0,0,0.07) 1px, transparent 1px);
+}
+
+.bg-grid-white {
+  background-size: 40px 40px;
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,0.06) 1px, transparent 1px);
+}
+
+/* ─── Text stroke (hollow display text) ────────────────────────── */
+
+.text-stroke {
+  -webkit-text-stroke: 3px #000;
+  color: transparent;
+}
+
+.text-stroke-white {
+  -webkit-text-stroke: 3px #fff;
+  color: transparent;
+}
+
+/* ─── Entrance animations ───────────────────────────────────────── */
+
+@keyframes slide-up {
+  from { transform: translateY(40px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes pop-in {
+  0%   { transform: scale(0.8) rotate(-4deg); opacity: 0; }
+  70%  { transform: scale(1.05) rotate(1deg); opacity: 1; }
+  100% { transform: scale(1)    rotate(0deg); opacity: 1; }
+}
+
+/* ─── Background animations ─────────────────────────────────────── */
+
+@keyframes float-up {
+  0%, 100% { transform: translateY(0px)   rotate(0deg); }
+  50%       { transform: translateY(-28px) rotate(6deg); }
+}
+
+@keyframes float-down {
+  0%, 100% { transform: translateY(0px)   rotate(0deg); }
+  50%       { transform: translateY(28px)  rotate(-6deg); }
+}
+
+@keyframes drift {
+  0%, 100% { transform: translate(0px, 0px)    rotate(45deg); }
+  33%       { transform: translate(16px, -12px) rotate(52deg); }
+  66%       { transform: translate(-10px, 14px) rotate(38deg); }
+}
+
+@keyframes pulse-scale {
+  0%, 100% { transform: translate(-50%, -50%) scale(1);   opacity: 0.03; }
+  50%       { transform: translate(-50%, -50%) scale(1.08); opacity: 0.055; }
+}
+
+/* ─── Marquee ───────────────────────────────────────────────────── */
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ─── Scroll snap (testimonial row) ────────────────────────────── */
+
+.snap-row {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.snap-row::-webkit-scrollbar { display: none; }
+
+.snap-item {
+  scroll-snap-align: start;
+  flex-shrink: 0;
+}
+
+/* ─── Reduced motion ────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
